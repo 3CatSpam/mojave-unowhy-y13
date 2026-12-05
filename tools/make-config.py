@@ -35,6 +35,9 @@ def make(picker, timeout, hide_aux):
 
 key = make(True, 0, False)                     # Recovery entries visible
 internal = make(mode == 'dual', 5, True)
+# PC firmware (AMI) only starts what is in its own boot list: without this the Y13 opens the BIOS setup
+# when the key is removed. OpenCore adds GLKBoot (EFI/BOOT/BOOTx64.efi) as the first boot entry and keeps it there.
+internal['Misc']['Boot'].update(LauncherOption='Full', LauncherPath='\\EFI\\BOOT\\BOOTx64.efi')
 plistlib.dump(key, open(key_out, 'wb'), sort_keys=False)
 plistlib.dump(internal, open(int_out, 'wb'), sort_keys=False)
 print(f'configs written ({model}, {mode} boot)')
