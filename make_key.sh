@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds the Unowhy Y13 Mojave install key on a Mac.
 #     sudo bash make_key.sh ["/path/to/Install macOS Mojave.app"]
-# You need: a USB key of 16 GB or more (it gets erased) and your own copy of "Install macOS Mojave.app".
+# You need: a USB key of 8 GB or more (it gets erased) and your own copy of "Install macOS Mojave.app".
 set -euo pipefail
 cd "$(dirname "$0")"
 REPO=$(pwd)
@@ -32,7 +32,7 @@ read -rp "USB key to ERASE (for example disk4): " DISK
 [[ "$DISK" =~ ^disk[0-9]+$ ]] || { echo "Not a disk name."; exit 1; }
 diskutil info "$DISK" | grep -qE "Device Location: *External|Removable Media: *Removable" || { echo "$DISK is not external, refusing."; exit 1; }
 SIZE=$(diskutil info "$DISK" | awk -F'[(]' '/Disk Size/{print $2}' | awk '{print $1}')
-[ "${SIZE:-0}" -ge 15000000000 ] || { echo "The key must be 16 GB or more."; exit 1; }
+[ "${SIZE:-0}" -ge 7200000000 ] || { echo "The key must be 8 GB or more."; exit 1; }
 diskutil info "$DISK" | grep -E "Media Name|Disk Size"
 read -rp "Everything on $DISK will be erased. Type ERASE: " A; [ "$A" = ERASE ] || exit 1
 

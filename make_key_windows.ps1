@@ -36,7 +36,7 @@ $usb | Format-Table Number, FriendlyName, @{n='Size (GB)';e={[math]::Round($_.Si
 $n = Read-Host 'Number of the USB key to ERASE'
 $disk = $usb | Where-Object Number -eq ([int]$n)
 if (-not $disk) { Fail "Disk $n is not a USB disk, refusing." }
-if ($disk.Size -lt 15GB) { Fail 'The key must be 16 GB or more.' }
+if ($disk.Size -lt 7GB) { Fail 'The key must be 8 GB or more.' }
 if ((Read-Host "Everything on disk $n ($($disk.FriendlyName)) will be erased. Type ERASE") -cne 'ERASE') { exit 1 }
 
 Write-Host '[1/4] Erasing the key (FAT32)'

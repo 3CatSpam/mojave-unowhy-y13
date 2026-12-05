@@ -27,7 +27,7 @@ echo; echo "USB disks:"; lsblk -d -o NAME,SIZE,MODEL,TRAN | awk 'NR==1 || /usb/'
 read -rp "USB key to ERASE (for example sdb): " DISK
 [[ "$DISK" =~ ^(sd[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+)$ ]] || { echo "Not a disk name."; exit 1; }
 [ "$(lsblk -dno TRAN "/dev/$DISK")" = usb ] || { echo "/dev/$DISK is not a USB disk, refusing."; exit 1; }
-[ "$(lsblk -dbno SIZE "/dev/$DISK")" -ge 15000000000 ] || { echo "The key must be 16 GB or more."; exit 1; }
+[ "$(lsblk -dbno SIZE "/dev/$DISK")" -ge 7200000000 ] || { echo "The key must be 8 GB or more."; exit 1; }
 lsblk -o NAME,SIZE,MODEL,LABEL "/dev/$DISK"
 read -rp "Everything on /dev/$DISK will be erased. Type ERASE: " A; [ "$A" = ERASE ] || exit 1
 

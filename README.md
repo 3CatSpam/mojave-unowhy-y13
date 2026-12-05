@@ -37,7 +37,7 @@ hdiutil detach "/Volumes/Firefox"
 |---|---|
 | Ordinateur portable | Unowhy Y13 (Celeron N4120) |
 | Un Mac, un PC Linux ou un PC Windows | Uniquement pour fabriquer la clé |
-| Clé USB | **16 Go** ou plus (elle sera effacée) |
+| Clé USB | **8 Go** ou plus (elle sera effacée) |
 | Installateur | **macOS Mojave 10.14.0 (build 18A391)** exactement. Les versions ultérieures de Mojave ne fonctionnent pas : les correctifs graphiques sont conçus pour la 10.14.0. https://archive.org/details/macOS_Mojave (normalement)| 
 | macserial | Depuis la [release OpenCore 1.0.8](https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.8), dossier `Utilities/macserial` : copiez `macserial` (Mac), `macserial.linux` (Linux) ou `macserial.exe` (Windows) dans `tools/`. Il génère un numéro de série unique pour votre installation. |
 
@@ -50,7 +50,7 @@ Ce dépôt ne contient **aucun logiciel Apple** : vous apportez l'installateur.
 
 C'est possible : la clé peut être fabriquée depuis Windows ou Linux **sur le Y13 lui-même**, puis vous démarrez dessus. Mais c'est risqué, parce que vous n'avez alors aucun autre ordinateur pour réparer si l'installation échoue.
 
-- **Fabriquer la clé et démarrer dessus ne touche pas au disque interne.** Les scripts n'effacent que la clé USB (ils refusent tout disque non USB ou de moins de 16 Go).
+- **Fabriquer la clé et démarrer dessus ne touche pas au disque interne.** Les scripts n'effacent que la clé USB (ils refusent tout disque non USB ou de moins de 8 Go).
 - **L'installation, elle, efface le disque.** En Single Boot, tout le disque interne est effacé. Si elle échoue en cours de route, Windows n'est plus là et la clé est votre seul outil.
 - **Cette installation n'a pas été testée de bout en bout sur une machine neuve.** Elle a été vérifiée uniquement sur le Y13 de l'auteur.
 
