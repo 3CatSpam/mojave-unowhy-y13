@@ -82,7 +82,7 @@ En cas de problème, `install/install.log` sur la clé indique quelle étape s'e
 
 ## Touches au démarrage
 
-Le disque interne démarre sur GLKBoot, un petit lanceur qui affiche une intro de 3 secondes : appuyez sur **Espace** pour redémarrer dans le BIOS, ou sur **C** pour la console UEFI (OpenShell). Sinon, OpenCore lance macOS.
+Le disque interne démarre sur GLKBoot, un petit lanceur qui affiche une intro de 3 secondes : appuyez sur **Escape** pour redémarrer dans le BIOS, ou sur **C** pour la console UEFI (OpenShell). Sinon, OpenCore lance macOS.
 
 ## Ce que fait l'installateur
 
