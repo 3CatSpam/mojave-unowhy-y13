@@ -21,10 +21,14 @@ La version de Safari de Mojave est trop vieille pour la plupart des sites intern
 
 Pour installer directement Firefox, collez ces commandes dans le terminal :
 
-```curl -L -o /tmp/firefox.dmg "https://download.mozilla.org/?product=firefox-esr115-latest-ssl&os=osx&lang=en-US"```
-```hdiutil attach /tmp/firefox.dmg -nobrowse```
-```cp -R "/Volumes/Firefox/Firefox.app" /Applications/```
-```hdiutil detach "/Volumes/Firefox"```
+```curl -L -o /tmp/firefox.dmg "https://download.mozilla.org/?product=firefox-esr115-latest-ssl&os=osx&lang=en-US"
+```
+```hdiutil attach /tmp/firefox.dmg -nobrowse
+```
+```cp -R "/Volumes/Firefox/Firefox.app" /Applications/
+```
+```hdiutil detach "/Volumes/Firefox"
+```
 
 ## Ce dont vous avez besoin
 
