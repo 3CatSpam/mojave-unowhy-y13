@@ -1,4 +1,4 @@
-# macOS Mojave sur l'Unowhy Y13
+# macOS Mojave sur l'Unowhy Y13 (gen 1)
 
 Installez macOS Mojave 10.14 sur un **Unowhy Y13** (Intel Celeron N4120, UHD Graphics 600) depuis une clé USB, avec accélération graphique, Wi-Fi, clavier, trackpad, son et batterie déjà configurés.
 
@@ -38,7 +38,7 @@ hdiutil detach "/Volumes/Firefox"
 | Ordinateur portable | Unowhy Y13 (Celeron N4120) |
 | Un Mac, un PC Linux ou un PC Windows | Uniquement pour fabriquer la clé |
 | Clé USB | **16 Go** ou plus (elle sera effacée) |
-| Installateur | **macOS Mojave 10.14.0 (build 18A391)** exactement. Les versions ultérieures de Mojave ne fonctionnent pas : les correctifs graphiques sont conçus pour la 10.14.0. |
+| Installateur | **macOS Mojave 10.14.0 (build 18A391)** exactement. Les versions ultérieures de Mojave ne fonctionnent pas : les correctifs graphiques sont conçus pour la 10.14.0. https://archive.org/details/macOS_Mojave (normalement)| 
 | macserial | Depuis la [release OpenCore 1.0.8](https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.8), dossier `Utilities/macserial` : copiez `macserial` (Mac), `macserial.linux` (Linux) ou `macserial.exe` (Windows) dans `tools/`. Il génère un numéro de série unique pour votre installation. |
 
 Ce dépôt ne contient **aucun logiciel Apple** : vous apportez l'installateur.
