@@ -14,7 +14,7 @@ Install macOS Mojave 10.14 on an **Unowhy Y13** (Intel Celeron N4120, UHD Graphi
 | Battery | Yes |
 | Sound | Yes |
 | Sleep | **No**: the screen does not wake up. Hibernation is turned off for you. |
-| Apps that need AVX | No: the N4120 has no AVX. You get an alert naming the app. |
+| Apps that need AVX | No: the N4120 has no AVX. |
 
 ## What you need
 
