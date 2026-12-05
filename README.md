@@ -1,95 +1,99 @@
-# macOS Mojave on the Unowhy Y13
+# macOS Mojave sur l'Unowhy Y13
 
-Install macOS Mojave 10.14 on an **Unowhy Y13** (Intel Celeron N4120, UHD Graphics 600) from a USB key, with graphics acceleration, Wi-Fi, keyboard, trackpad, sound and battery set up for you.
+Installez macOS Mojave 10.14 sur un **Unowhy Y13** (Intel Celeron N4120, UHD Graphics 600) depuis une clé USB, avec accélération graphique, Wi-Fi, clavier, trackpad, son et batterie déjà configurés.
 
-> **Status: work in progress, not tested on a blank disk.** The steps below put together what was done by hand to install the author's Y13. Back up anything you care about first: single boot erases the whole internal disk.
+> **Statut : travail en cours, non testé sur un disque vierge.** Les étapes ci-dessous reprennent ce qui a été fait à la main pour installer le Y13 de l'auteur. Sauvegardez d'abord tout ce qui compte pour vous : en démarrage simple, tout le disque interne est effacé.
 
-## What works
-
-| | |
-|---|---|
-| Display, Metal and OpenGL acceleration | Yes ([GLKFBPatch](#credits)) |
-| Wi-Fi (Intel 3165) | Yes, native Wi-Fi menu (AirportItlwm) |
-| Keyboard, trackpad | Yes |
-| Battery | Yes |
-| Sound | Yes |
-| Sleep | **No**: the screen does not wake up. Hibernation is turned off for you. |
-| Apps that need AVX | No: the N4120 has no AVX. |
-
-## What you need
+## Ce qui fonctionne
 
 | | |
 |---|---|
-| Laptop | Unowhy Y13 (Celeron N4120) |
-| A Mac, a Linux PC or a Windows PC | Only to build the key |
-| USB key | **16 GB** or more (it gets erased) |
-| Installer | **macOS Mojave 10.14.0 (build 18A391)** exactly. Later Mojave versions do not work: the graphics patches are made for 10.14.0. |
-| macserial | From the [OpenCore 1.0.8 release](https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.8), folder `Utilities/macserial`: copy `macserial` (Mac), `macserial.linux` (Linux) or `macserial.exe` (Windows) into `tools/`. It makes a unique serial number for your install. |
+| Affichage, accélération Metal et OpenGL | Oui ([GLKFBPatch](#crédits)) |
+| Wi-Fi (Intel 3165) | Oui, menu Wi-Fi natif (AirportItlwm) |
+| Clavier, trackpad | Oui |
+| Batterie | Oui |
+| Son | Oui |
+| Veille | **Non** : l'écran ne se rallume pas. L'hibernation est désactivée pour vous. |
+| Apps qui nécessitent AVX | Non : le N4120 n'a pas AVX. |
 
-This repository contains **no Apple software**: you bring the installer.
+## Ce qui ne fonctionne pas
 
-- **On a Mac** you need `Install macOS Mojave.app` (10.14.0).
-- **On Linux or Windows** you need three files from inside that app, folder `Contents/SharedSupport`: `InstallESD.dmg`, `BaseSystem.dmg` and `BaseSystem.chunklist`. If you have the app as a `.dmg`, open it with [7-Zip](https://www.7-zip.org/) (Windows) or `7z` (Linux, package `p7zip-full`) and copy the three files into one folder. The scripts check them against the known 10.14.0 checksums.
+La version de Safari de Mojave est trop vieille pour la plupart des sites internets. Je vous conseille d'installer Firefox 115 ESR ou un autre navigateur moderne compatible.
 
-## Install
+## Ce dont vous avez besoin
 
-1. **Choose single or dual boot.**
-   - **Single boot**: macOS only. The whole internal disk is erased. The Y13 starts straight into macOS (hold **Option** at power-on for the boot menu).
-   - **Dual boot**: macOS next to Windows. In Windows, shrink your partition (Disk Management) and create a new partition of **30 GB or more** named **MOJAVE**. The installer erases only that partition. A boot menu lets you pick macOS or Windows.
-2. **Build the key.** Download this repository and plug in the key.
-   - **Mac**, in Terminal:
+| | |
+|---|---|
+| Ordinateur portable | Unowhy Y13 (Celeron N4120) |
+| Un Mac, un PC Linux ou un PC Windows | Uniquement pour fabriquer la clé |
+| Clé USB | **16 Go** ou plus (elle sera effacée) |
+| Installateur | **macOS Mojave 10.14.0 (build 18A391)** exactement. Les versions ultérieures de Mojave ne fonctionnent pas : les correctifs graphiques sont conçus pour la 10.14.0. |
+| macserial | Depuis la [release OpenCore 1.0.8](https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.8), dossier `Utilities/macserial` : copiez `macserial` (Mac), `macserial.linux` (Linux) ou `macserial.exe` (Windows) dans `tools/`. Il génère un numéro de série unique pour votre installation. |
+
+Ce dépôt ne contient **aucun logiciel Apple** : vous apportez l'installateur.
+
+- **Sur Mac**, il vous faut `Install macOS Mojave.app` (10.14.0).
+- **Sous Linux ou Windows**, il vous faut trois fichiers situés dans cette app, dossier `Contents/SharedSupport` : `InstallESD.dmg`, `BaseSystem.dmg` et `BaseSystem.chunklist`. Si vous avez l'app sous forme de `.dmg`, ouvrez-la avec [7-Zip](https://www.7-zip.org/) (Windows) ou `7z` (Linux, paquet `p7zip-full`) et copiez les trois fichiers dans un même dossier. Les scripts les vérifient grâce aux sommes de contrôle connues de la 10.14.0.
+
+## Installation
+
+1. **Choisissez démarrage simple ou double démarrage.**
+   - **Démarrage simple** : macOS uniquement. Tout le disque interne est effacé. Le Y13 démarre directement sur macOS (maintenez **Option** à l'allumage pour afficher le menu de démarrage).
+   - **Double démarrage** : macOS à côté de Windows. Dans Windows, réduisez votre partition (Gestion des disques) et créez une nouvelle partition de **30 Go ou plus** nommée **MOJAVE**. L'installateur n'efface que cette partition. Un menu de démarrage permet de choisir macOS ou Windows.
+2. **Fabriquez la clé.** Téléchargez ce dépôt et branchez la clé.
+   - **Mac**, dans Terminal :
      ```bash
-     cd path/to/mojave-unowhy-y13
+     cd chemin/vers/mojave-unowhy-y13
      sudo bash make_key.sh "/Applications/Install macOS Mojave.app"
      ```
-   - **Linux** (needs `parted`, `dosfstools`, `python3`; Debian/Ubuntu: `sudo apt install parted dosfstools python3`):
+   - **Linux** (nécessite `parted`, `dosfstools`, `python3` ; Debian/Ubuntu : `sudo apt install parted dosfstools python3`) :
      ```bash
-     cd path/to/mojave-unowhy-y13
-     sudo bash make_key_linux.sh path/to/folder-with-the-3-files
+     cd chemin/vers/mojave-unowhy-y13
+     sudo bash make_key_linux.sh chemin/vers/dossier-des-3-fichiers
      ```
-   - **Windows 10 or 11** (needs [Python 3](https://www.python.org/downloads/), tick *Add python.exe to PATH*). Open PowerShell **as administrator**:
+   - **Windows 10 ou 11** (nécessite [Python 3](https://www.python.org/downloads/), cochez *Add python.exe to PATH*). Ouvrez PowerShell **en administrateur** :
      ```powershell
-     cd path\to\mojave-unowhy-y13
-     powershell -ExecutionPolicy Bypass -File .\make_key_windows.ps1 path\to\folder-with-the-3-files
+     cd chemin\vers\mojave-unowhy-y13
+     powershell -ExecutionPolicy Bypass -File .\make_key_windows.ps1 chemin\vers\dossier-des-3-fichiers
      ```
-     Windows can only format FAT32 up to 32 GB: on a bigger key the script uses the first 31 GB, which is enough.
+     Windows ne sait formater en FAT32 que jusqu'à 32 Go : sur une clé plus grande, le script utilise les 31 premiers Go, ce qui suffit.
 
-   Each script asks single or dual, lists your USB disks, asks which one, and asks you to type ERASE. About 15 minutes.
-3. **Start the Y13 from the key.** Charger plugged in. Power on and press **Esc** to open the BIOS setup, then in the **Save & Exit** tab pick the USB key under **Boot Override** (stock AMI Aptio BIOS). In the OpenCore menu pick **macOS Base System**.
-4. **Run the installer.** In Recovery, open **Utilities > Terminal** and type:
+   Chaque script demande démarrage simple ou double, liste vos disques USB, demande lequel utiliser, puis vous demande de taper ERASE. Environ 15 minutes.
+3. **Démarrez le Y13 sur la clé.** Chargeur branché. Allumez et appuyez sur **Échap** pour ouvrir le BIOS, puis dans l'onglet **Save & Exit** choisissez la clé USB sous **Boot Override** (BIOS AMI Aptio d'origine). Dans le menu OpenCore, choisissez **macOS Base System**.
+4. **Lancez l'installateur.** Dans la Récupération, ouvrez **Utilitaires > Terminal** et tapez :
    ```bash
    sh /Volumes/Y13MOJAVE/install/install.sh
    ```
-   It asks you to type ERASE once, then runs alone for 1 to 2 hours. When it says *Done*, remove the key and restart.
-5. **Set up your Mac.** The setup assistant starts (country, keyboard, Wi-Fi, account). The first start takes a few extra minutes while a one-time script finishes the setup.
+   Il vous demande de taper ERASE une fois, puis tourne seul pendant 1 à 2 heures. Quand il affiche *Done*, retirez la clé et redémarrez.
+5. **Configurez votre Mac.** L'assistant de configuration démarre (pays, clavier, Wi-Fi, compte). Le premier démarrage prend quelques minutes de plus, le temps qu'un script ponctuel termine la configuration.
 
-If something goes wrong, `install/install.log` on the key says which step stopped and why.
+En cas de problème, `install/install.log` sur la clé indique quelle étape s'est arrêtée et pourquoi.
 
-## Boot keys
+## Touches au démarrage
 
-The internal disk starts with GLKBoot, a small launcher that shows a 3-second intro: press **Space** to restart into the BIOS setup, or **C** for the UEFI console (OpenShell). Otherwise OpenCore starts macOS.
+Le disque interne démarre sur GLKBoot, un petit lanceur qui affiche une intro de 3 secondes : appuyez sur **Espace** pour redémarrer dans le BIOS, ou sur **C** pour la console UEFI (OpenShell). Sinon, OpenCore lance macOS.
 
-## What the installer does
+## Ce que fait l'installateur
 
-1. Erases the target (whole disk or the MOJAVE partition) as APFS.
-2. Extracts the system from your installer (`Core.pkg`) onto it. Apple's own installer cannot run on this laptop, so the system is put in place directly.
-3. Restores the package receipt the dyld shared cache needs, then builds the kext cache, the dyld shared cache and the Preboot volume.
-4. Copies OpenCore to the internal EFI partition (Windows boot files are kept) and sets macOS as the startup disk.
-5. Installs a one-time first-boot script: hibernation off, leftover install files removed.
+1. Efface la cible (disque entier ou partition MOJAVE) en APFS.
+2. Extrait le système de votre installateur (`Core.pkg`) dessus. L'installateur d'Apple ne peut pas s'exécuter sur ce portable, le système est donc posé directement.
+3. Restaure le reçu de paquet dont a besoin le cache partagé dyld, puis construit le cache des kexts, le cache partagé dyld et le volume Preboot.
+4. Copie OpenCore sur la partition EFI interne (les fichiers de démarrage Windows sont conservés) et définit macOS comme disque de démarrage.
+5. Installe un script de premier démarrage à usage unique : hibernation désactivée, fichiers d'installation résiduels supprimés.
 
-## Requests and contact
+## Demandes et contact
 
-Bug, question, or another Gemini Lake laptop you want supported? Open an issue or contact me: **@3CatSpam**.
+Un bug, une question, ou un autre portable Gemini Lake que vous voudriez voir pris en charge ? Ouvrez une issue ou contactez-moi : **@3CatSpam**.
 
-If you use this work as the base for another project, please credit **@3CatSpam** and link to this repository.
+Si vous utilisez ce travail comme base d'un autre projet, merci de créditer **@3CatSpam** et de mettre un lien vers ce dépôt.
 
-## Credits
+## Crédits
 
-- [acidanthera](https://github.com/acidanthera): OpenCore, Lilu, WhateverGreen, VirtualSMC, AppleALC, RestrictEvents, VoodooPS2.
-- [OpenIntelWireless](https://github.com/OpenIntelWireless): AirportItlwm, IntelBluetoothFirmware.
+- [acidanthera](https://github.com/acidanthera) : OpenCore, Lilu, WhateverGreen, VirtualSMC, AppleALC, RestrictEvents, VoodooPS2.
+- [OpenIntelWireless](https://github.com/OpenIntelWireless) : AirportItlwm, IntelBluetoothFirmware.
 - [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C), [USBToolBox](https://github.com/USBToolBox), [ECEnabler](https://github.com/1Revenger1/ECEnabler).
-- GLKFBPatch: the Gemini Lake graphics plugin, in its own repository.
+- GLKFBPatch : le plugin graphique Gemini Lake, dans son propre dépôt.
 
-## License
+## Licence
 
-The scripts in this repository: BSD 3-Clause, Copyright (c) 2026, 3CatSpam. Each kext and OpenCore keep their own license (see `EFI/LICENSES`).
+Les scripts de ce dépôt : BSD 3-Clause, Copyright (c) 2026, 3CatSpam. Chaque kext et OpenCore gardent leur propre licence (voir `EFI/LICENSES`).
