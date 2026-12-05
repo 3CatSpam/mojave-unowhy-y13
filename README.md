@@ -46,6 +46,21 @@ Ce dépôt ne contient **aucun logiciel Apple** : vous apportez l'installateur.
 - **Sur Mac**, il vous faut `Install macOS Mojave.app` (10.14.0).
 - **Sous Linux ou Windows**, il vous faut trois fichiers situés dans cette app, dossier `Contents/SharedSupport` : `InstallESD.dmg`, `BaseSystem.dmg` et `BaseSystem.chunklist`. Si vous avez l'app sous forme de `.dmg`, ouvrez-la avec [7-Zip](https://www.7-zip.org/) (Windows) ou `7z` (Linux, paquet `p7zip-full`) et copiez les trois fichiers dans un même dossier. Les scripts les vérifient grâce aux sommes de contrôle connues de la 10.14.0.
 
+## Vous n'avez que le Y13 ?
+
+C'est possible : la clé peut être fabriquée depuis Windows ou Linux **sur le Y13 lui-même**, puis vous démarrez dessus. Mais c'est risqué, parce que vous n'avez alors aucun autre ordinateur pour réparer si l'installation échoue.
+
+- **Fabriquer la clé et démarrer dessus ne touche pas au disque interne.** Les scripts n'effacent que la clé USB (ils refusent tout disque non USB ou de moins de 16 Go).
+- **L'installation, elle, efface le disque.** En Single Boot, tout le disque interne est effacé. Si elle échoue en cours de route, Windows n'est plus là et la clé est votre seul outil.
+- **Cette installation n'a pas été testée de bout en bout sur une machine neuve.** Elle a été vérifiée uniquement sur le Y13 de l'auteur.
+
+## Avant de commencer :
+
+1. **Sauvegardez vos données** sur un disque externe ou dans le cloud.
+2. **Préparez une clé de secours** (clé d'installation de Windows ou d'une distribution Linux), ou sachez où la télécharger, pour pouvoir réinstaller depuis un autre ordinateur si besoin.
+3. **Préférez le Dual Boot (au debut)** : seule la partition `MOJAVE` est effacée et Windows reste en place. Vous pourrez ainsi supprimer windows pour regagner de la place.
+4. **Gardez la clé macOS telle quelle** tant que macOS n'a pas démarré correctement depuis le disque interne.
+
 ## Installation
 
 1. **Choisissez démarrage simple ou double démarrage.**
