@@ -16,6 +16,7 @@ Installez macOS Mojave 10.14 sur un **Unowhy Y13** (Intel Celeron N4120, UHD Gra
 
 ## Ce qui ne fonctionne pas
 
+Lecteur d'empreinte digitale
 La version de Safari de Mojave est trop vieille pour la plupart des sites internets. Je vous conseille d'installer Firefox 115 ESR ou un autre navigateur moderne compatible.
 
 Pour installer directement Firefox, collez ces commandes dans le terminal :
