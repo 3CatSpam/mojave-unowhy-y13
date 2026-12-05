@@ -41,7 +41,9 @@ if ((Read-Host "Everything on disk $n ($($disk.FriendlyName)) will be erased. Ty
 
 Write-Host '[1/4] Erasing the key (FAT32)'
 Clear-Disk -Number $disk.Number -RemoveData -RemoveOEM -Confirm:$false
-Initialize-Disk -Number $disk.Number -PartitionStyle MBR
+if ((Get-Disk -Number $disk.Number).PartitionStyle -eq 'RAW') {
+    Initialize-Disk -Number $disk.Number -PartitionStyle MBR
+}
 # Windows only formats FAT32 up to 32 GB: on bigger keys the partition stops at 31 GB (plenty).
 $size = [math]::Min($disk.Size - 2MB, 31GB)
 $part = New-Partition -DiskNumber $disk.Number -Size $size -AssignDriveLetter -IsActive
@@ -71,7 +73,7 @@ $chunk = 1500MB; $buf = New-Object byte[] (8MB); $i = 0
 $in = [IO.File]::OpenRead($esd)
 try {
     while ($in.Position -lt $in.Length) {
-        $name = 'InstallESD.part_' + [char](97 + [math]::Floor($i / 26)) + [char](97 + $i % 26)
+        $name = 'InstallESD.part_' + [char][int](97 + [math]::Floor($i / 26)) + [char][int](97 + ($i % 26))
         $out = [IO.File]::Create((Join-Path $K "install\$name"))
         try {
             $left = $chunk
