@@ -59,7 +59,7 @@ Ce dépôt ne contient **aucun logiciel Apple** : vous apportez l'installateur.
      Windows ne sait formater en FAT32 que jusqu'à 32 Go : sur une clé plus grande, le script utilise les 31 premiers Go, ce qui suffit.
 
    Chaque script demande démarrage simple ou double, liste vos disques USB, demande lequel utiliser, puis vous demande de taper ERASE. Environ 15 minutes.
-3. **Démarrez le Y13 sur la clé.** Chargeur branché. Allumez et appuyez sur **Échap** pour ouvrir le BIOS, puis dans l'onglet **Save & Exit** choisissez la clé USB sous **Boot Override** (BIOS AMI Aptio d'origine). Pensez aussi à désactiver Secure boot. Dans le menu OpenCore, choisissez **macOS Base System**.
+3. **Démarrez le Y13 sur la clé.** Chargeur branché. Allumez et appuyez sur **Échap** pour ouvrir le BIOS, puis dans l'onglet **Save & Exit** choisissez la clé USB sous **Boot Override** (BIOS AMI Aptio d'origine). Pensez aussi à désactiver Secure boot. Si, lorsque vous allumez l'ordinateur, l'écran ne s'allume qu'après avoir tappé une touche, allez dans le bios, onglet Save & Exit, restore to default puis re-désactivez Secure Boot. Dans le menu OpenCore, choisissez **macOS Base System**.
 4. **Lancez l'installateur.** Dans la Récupération, ouvrez **Utilitaires > Terminal** et tapez :
    ```bash
    sh /Volumes/Y13MOJAVE/install/install.sh
