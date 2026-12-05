@@ -2,8 +2,6 @@
 
 Installez macOS Mojave 10.14 sur un **Unowhy Y13** (Intel Celeron N4120, UHD Graphics 600) depuis une clé USB, avec accélération graphique, Wi-Fi, clavier, trackpad, son et batterie déjà configurés.
 
-> **Statut : travail en cours, non testé sur un disque vierge.** Les étapes ci-dessous reprennent ce qui a été fait à la main pour installer le Y13 de l'auteur. Sauvegardez d'abord tout ce qui compte pour vous : en démarrage simple, tout le disque interne est effacé.
-
 ## Ce qui fonctionne
 
 | | |
@@ -19,6 +17,13 @@ Installez macOS Mojave 10.14 sur un **Unowhy Y13** (Intel Celeron N4120, UHD Gra
 ## Ce qui ne fonctionne pas
 
 La version de Safari de Mojave est trop vieille pour la plupart des sites internets. Je vous conseille d'installer Firefox 115 ESR ou un autre navigateur moderne compatible.
+
+Pour installer directement Firefox, collez ces commandes dans le terminal :
+
+```curl -L -o /tmp/firefox.dmg "https://download.mozilla.org/?product=firefox-esr115-latest-ssl&os=osx&lang=en-US"```
+```hdiutil attach /tmp/firefox.dmg -nobrowse```
+```cp -R "/Volumes/Firefox/Firefox.app" /Applications/```
+```hdiutil detach "/Volumes/Firefox"```
 
 ## Ce dont vous avez besoin
 
