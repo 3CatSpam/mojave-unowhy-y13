@@ -35,7 +35,11 @@ echo "[1/4] Erasing the key (FAT32)"
 umount "/dev/$DISK"* 2>/dev/null || true
 wipefs -a "/dev/$DISK" >/dev/null
 parted -s "/dev/$DISK" mklabel msdos mkpart primary fat32 1MiB 100% set 1 boot on
-sleep 2; P=/dev/${DISK}1; [ -b "$P" ] || P=/dev/${DISK}p1
+partprobe "/dev/$DISK" 2>/dev/null || true
+command -v udevadm >/dev/null && udevadm settle 2>/dev/null || true
+P=/dev/${DISK}1; [ -b "$P" ] || P=/dev/${DISK}p1
+for _ in 1 2 3 4 5 6 7 8 9 10; do [ -b "$P" ] && break; sleep 1; done
+[ -b "$P" ] || { echo "Partition $P did not appear."; exit 1; }
 mkfs.vfat -F 32 -n "$VOL" "$P" >/dev/null
 K=$(mktemp -d); mount "$P" "$K"
 trap 'sync; umount "$K" 2>/dev/null; rmdir "$K" 2>/dev/null' EXIT
