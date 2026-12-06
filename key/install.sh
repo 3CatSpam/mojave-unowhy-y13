@@ -156,6 +156,15 @@ mkdir -p "$T/Library/Y13" && cp "$I/firstboot.sh" "$T/Library/Y13/firstboot.sh" 
   && cp "$I/org.y13.firstboot.plist" "$T/Library/LaunchDaemons/" || die "cannot install the first-boot script"
 chmod 755 "$T/Library/Y13/firstboot.sh"; chown root:wheel "$T/Library/Y13/firstboot.sh" "$T/Library/LaunchDaemons/org.y13.firstboot.plist"
 chmod 644 "$T/Library/LaunchDaemons/org.y13.firstboot.plist"
+# Function keys (brightness, volume, F1/F2 actions): system-wide LaunchAgents, they run for every account.
+if [ -d "$I/fkeys" ]; then
+  mkdir -p "$T/Library/LaunchAgents" \
+    && for f in y13-fkeys.sh y13-fkeyd y13-dnd-toggle fkeys.conf; do cp "$I/fkeys/$f" "$T/Library/Y13/$f" || die "cannot install $f"; done \
+    && cp "$I/fkeys/org.y13.fkeys.plist" "$I/fkeys/org.y13.fkeyd.plist" "$T/Library/LaunchAgents/" || die "cannot install the function-key agents"
+  chmod 755 "$T/Library/Y13/y13-fkeys.sh" "$T/Library/Y13/y13-fkeyd" "$T/Library/Y13/y13-dnd-toggle"
+  chown root:wheel "$T"/Library/Y13/y13-* "$T/Library/Y13/fkeys.conf" "$T"/Library/LaunchAgents/org.y13.fkey*.plist
+  chmod 644 "$T/Library/Y13/fkeys.conf" "$T"/Library/LaunchAgents/org.y13.fkey*.plist
+fi
 hdiutil detach "$E" >/dev/null 2>&1
 
 # ---- debug snapshot: the state the Mac is left in, written before the clean-up removes anything ----

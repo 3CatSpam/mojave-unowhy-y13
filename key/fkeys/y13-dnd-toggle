@@ -1,0 +1,11 @@
+#!/bin/sh
+# Toggle Do Not Disturb on macOS Mojave.
+s=$(defaults -currentHost read com.apple.notificationcenterui doNotDisturb 2>/dev/null || echo 0)
+if [ "$s" = 1 ]; then
+  defaults -currentHost write com.apple.notificationcenterui doNotDisturb -boolean false
+  defaults -currentHost delete com.apple.notificationcenterui doNotDisturbDate 2>/dev/null
+else
+  defaults -currentHost write com.apple.notificationcenterui doNotDisturb -boolean true
+  defaults -currentHost write com.apple.notificationcenterui doNotDisturbDate -date "$(date -u +'%Y-%m-%d %H:%M:%S +0000')"
+fi
+killall NotificationCenter 2>/dev/null

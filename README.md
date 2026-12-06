@@ -9,6 +9,7 @@ Installez macOS Mojave 10.14 sur un **Unowhy Y13** (Intel Celeron N4120, UHD Gra
 | Affichage, accélération Metal et OpenGL | Oui ([GLKFBPatch](#crédits)) |
 | Wi-Fi (Intel 3165) | Oui, menu Wi-Fi natif (AirportItlwm) |
 | Clavier, trackpad | Oui |
+| Touches F1 à F12 | Oui, icônes du clavier : luminosité, volume, Mission Control, Ne pas déranger ([voir plus bas](#touches-de-fonction)) |
 | Batterie | Oui |
 | Son | Bientot |
 | Veille | **Non** : l'écran ne se rallume pas. L'hibernation est désactivée pour vous. |
@@ -99,13 +100,19 @@ En cas de problème, `install/install.log` sur la clé indique quelle étape s'e
 
 Le disque interne démarre sur GLKBoot, un petit lanceur qui affiche une intro de 3 secondes : appuyez sur **Escape** pour redémarrer dans le BIOS, ou sur **C** pour la console UEFI (OpenShell). Sinon, OpenCore lance macOS.
 
+## Touches de fonction
+
+Les touches affichent leurs icônes sans appuyer sur Fn : **F3/F4** luminosité, **F5/F6** volume, **F7** muet, **F8** Mission Control, **F9** afficher le bureau, **F1** Ne pas déranger, **F2** Préférences Système. **F10, F11 et F12** ne font rien par défaut.
+
+Pour changer l'action d'une touche (F1, F2, F10, F11, F12), copiez `/Library/Y13/fkeys.conf` vers `~/.config/y13-fkeys.conf` et éditez-le : une ligne `F10 = open -a Calculator` suffit, sans redémarrer. Le code source est dans `key/fkeys/`.
+
 ## Ce que fait l'installateur
 
 1. Efface la cible (disque entier ou partition MOJAVE) en APFS.
 2. Extrait le système de votre installateur (`Core.pkg`) dessus. L'installateur d'Apple ne peut pas s'exécuter sur ce portable, le système est donc posé directement.
 3. Restaure le reçu de paquet dont a besoin le cache partagé dyld, puis construit le cache des kexts, le cache partagé dyld et le volume Preboot.
 4. Copie OpenCore sur la partition EFI interne (les fichiers de démarrage Windows sont conservés) et définit macOS comme disque de démarrage.
-5. Installe un script de premier démarrage à usage unique : hibernation désactivée, fichiers d'installation résiduels supprimés.
+5. Installe un script de premier démarrage à usage unique : hibernation désactivée, fichiers d'installation résiduels supprimés, et le réglage des touches de fonction (agents de lancement dans `/Library/LaunchAgents`).
 
 ## Demandes et contact
 

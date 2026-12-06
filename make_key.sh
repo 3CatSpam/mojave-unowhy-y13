@@ -46,6 +46,7 @@ mkdir -p "$K/install"
 python3 -I tools/make-config.py "$MODE" "$K/EFI/OC/config.plist" "$K/install/config-internal.plist"
 echo "$MODE" > "$K/install/mode"
 cp key/install.sh key/firstboot.sh key/org.y13.firstboot.plist "$K/install/"
+cp -R key/fkeys "$K/install/fkeys"
 
 echo "[3/4] Recovery (BaseSystem)"
 mkdir -p "$K/com.apple.recovery.boot"

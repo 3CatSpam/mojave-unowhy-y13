@@ -61,6 +61,13 @@ foreach ($f in 'install.sh','firstboot.sh','org.y13.firstboot.plist') {
     $t = [IO.File]::ReadAllText("key\$f") -replace "`r`n", "`n"
     [IO.File]::WriteAllText((Join-Path $K "install\$f"), $t)
 }
+# Function-key support: scripts with Unix line endings, the compiled listener as is.
+New-Item -ItemType Directory (Join-Path $K 'install\fkeys') | Out-Null
+foreach ($f in 'y13-fkeys.sh','y13-dnd-toggle','fkeys.conf','org.y13.fkeys.plist','org.y13.fkeyd.plist') {
+    $t = [IO.File]::ReadAllText("key\fkeys\$f") -replace "`r`n", "`n"
+    [IO.File]::WriteAllText((Join-Path $K "install\fkeys\$f"), $t)
+}
+Copy-Item 'key\fkeys\y13-fkeyd' (Join-Path $K 'install\fkeys')
 
 Write-Host '[3/4] Recovery (BaseSystem)'
 $R = Join-Path $K 'com.apple.recovery.boot'; New-Item -ItemType Directory $R | Out-Null
