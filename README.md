@@ -11,13 +11,16 @@ Installez macOS Mojave 10.14 sur un **Unowhy Y13** (Intel Celeron N4120, UHD Gra
 | Clavier, trackpad | Oui |
 | Touches F1 à F12 | Oui, icônes du clavier : luminosité, volume, Mission Control, Ne pas déranger ([voir plus bas](#touches-de-fonction)) |
 | Batterie | Oui |
-| Son | Bientot |
+| Son | Oui* |
 | Veille | **Non** : l'écran ne se rallume pas. L'hibernation est désactivée pour vous. |
 | Apps qui nécessitent AVX | Non : le N4120 n'a pas AVX. |
+
+Le changement de sources audio d'output n'est pas automatique (exemple: vous avez de la musique via vos écouteurs, si vous débranchez vos écouteurs, le son ne sortira pas des hauts parleurs automatiquement. Il faut aller dans les réglages son pour changer l'output)
 
 ## Ce qui ne fonctionne pas
 
 - Lecteur d'empreinte digitale
+- Microphone
 
 ## Navigateur web
 
@@ -31,6 +34,8 @@ hdiutil attach /tmp/firefox.dmg -nobrowse
 cp -R "/Volumes/Firefox/Firefox.app" /Applications/
 hdiutil detach "/Volumes/Firefox"
 ```
+
+Pour Youtube, je vous conseille l'extension H264ify.
 
 ## Ce dont vous avez besoin
 
@@ -105,6 +110,10 @@ Le disque interne démarre sur GLKBoot, un petit lanceur qui affiche une intro d
 Les touches affichent leurs icônes sans appuyer sur Fn : **F3/F4** luminosité, **F5/F6** volume, **F7** muet, **F8** Mission Control, **F9** afficher le bureau, **F1** Ne pas déranger, **F2** Préférences Système. **F10, F11 et F12** ne font rien par défaut.
 
 Pour changer l'action d'une touche (F1, F2, F10, F11, F12), copiez `/Library/Y13/fkeys.conf` vers `~/.config/y13-fkeys.conf` et éditez-le : une ligne `F10 = open -a Calculator` suffit, sans redémarrer. Le code source est dans `key/fkeys/`.
+
+## Son
+
+Le haut-parleur (codec Realtek ALC671 sur le contrôleur HDA Gemini Lake) fonctionne grâce à deux morceaux : `EFI/OC/Kexts/GLKHdaMatch.kext` (le pilote Apple refuse l'identifiant PCI 8086:3198, ce kext le traduit en A170) et un démon `org.y13.audio` (`key/audio/`) qui recharge AppleHDA à chaque démarrage pour qu'AppleALC applique sa disposition. Journal : `/Library/Y13/audio.log`. Le micro et le jack n'ont pas été testés.
 
 ## Ce que fait l'installateur
 

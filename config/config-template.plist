@@ -509,7 +509,7 @@
 			<dict>
 				<key>layout-id</key>
 				<data>
-				DAAAAA==
+				DwAAAA==
 				</data>
 			</dict>
 		</dict>
@@ -639,6 +639,24 @@
 				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/AppleALC</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>GLKHdaMatch.kext</string>
+				<key>Comment</key>
+				<string>HDA controller id translation (Gemini Lake 3198 -&gt; A170)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string></string>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>

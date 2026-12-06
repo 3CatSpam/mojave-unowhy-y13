@@ -10,7 +10,7 @@
 #   3. extracts Core.pkg (the whole system) onto it
 #   4. puts back the Core receipt, builds the kext and dyld caches, updates Preboot
 #   5. copies OpenCore to the internal EFI partition, sets the startup disk
-#   6. installs the first-boot script, cleans up
+#   6. installs the first-boot script, the function-key agents and the audio daemon, cleans up
 
 K=/Volumes/Y13MOJAVE
 I=$K/install
@@ -164,6 +164,15 @@ if [ -d "$I/fkeys" ]; then
   chmod 755 "$T/Library/Y13/y13-fkeys.sh" "$T/Library/Y13/y13-fkeyd" "$T/Library/Y13/y13-dnd-toggle"
   chown root:wheel "$T"/Library/Y13/y13-* "$T/Library/Y13/fkeys.conf" "$T"/Library/LaunchAgents/org.y13.fkey*.plist
   chmod 644 "$T/Library/Y13/fkeys.conf" "$T"/Library/LaunchAgents/org.y13.fkey*.plist
+fi
+# Audio (Realtek ALC671 on the HDA controller): the EFI side is EFI/OC/Kexts/GLKHdaMatch.kext, this is the other half,
+# a LaunchDaemon that reloads AppleHDA at each start so AppleALC applies its layout. It stays installed.
+if [ -d "$I/audio" ]; then
+  mkdir -p "$T/Library/Y13" \
+    && cp "$I/audio/y13-audio.sh" "$T/Library/Y13/y13-audio.sh" \
+    && cp "$I/audio/org.y13.audio.plist" "$T/Library/LaunchDaemons/" || die "cannot install the audio daemon"
+  chmod 755 "$T/Library/Y13/y13-audio.sh"; chown root:wheel "$T/Library/Y13/y13-audio.sh" "$T/Library/LaunchDaemons/org.y13.audio.plist"
+  chmod 644 "$T/Library/LaunchDaemons/org.y13.audio.plist"
 fi
 hdiutil detach "$E" >/dev/null 2>&1
 
