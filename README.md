@@ -10,7 +10,7 @@ Installez macOS Mojave 10.14 sur un **Unowhy Y13** (Intel Celeron N4120, UHD Gra
 | Wi-Fi (Intel 3165) | Oui, menu Wi-Fi natif (AirportItlwm) |
 | Clavier, trackpad | Oui |
 | Batterie | Oui |
-| Son | Oui |
+| Son | Bientot |
 | Veille | **Non** : l'écran ne se rallume pas. L'hibernation est désactivée pour vous. |
 | Apps qui nécessitent AVX | Non : le N4120 n'a pas AVX. |
 

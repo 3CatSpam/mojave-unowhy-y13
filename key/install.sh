@@ -117,7 +117,21 @@ PBM=$(diskutil info "$PBD" | awk -F': *' '/Mount Point/{print $2}')
 mkdir -p "$PBM/$VUUID" || die "cannot create $PBM/$VUUID"
 diskutil apfs updatePreboot "$T" >> "$LOG" 2>&1 || die "updatePreboot failed (see install.log); the Mac would not boot"
 say "   Preboot: ok ($PBD, $VUUID)"
-ls "$PBM/$VUUID/System/Library/CoreServices" >> "$LOG" 2>&1
+# OpenCore lists an APFS system only if Preboot/<UUID>/System/Library/CoreServices/boot.efi exists.
+# updatePreboot unmounts Preboot when it finishes: mount it again before looking inside.
+diskutil mount "$PBD" >> "$LOG" 2>&1
+PBM=$(diskutil info "$PBD" | awk -F': *' '/Mount Point/{print $2}')
+[ -d "$PBM" ] || die "Preboot volume did not mount after updatePreboot"
+PBC="$PBM/$VUUID/System/Library/CoreServices"
+if [ ! -f "$PBC/boot.efi" ]; then
+  say "   boot.efi was not in Preboot, copying it"
+  mkdir -p "$PBC" && cp -p "$T/System/Library/CoreServices/boot.efi" "$PBC/boot.efi" || die "cannot put boot.efi in Preboot"
+fi
+# OpenCore also reads the version and platform files next to boot.efi to name and accept the entry.
+for f in SystemVersion.plist PlatformSupport.plist; do
+  [ -f "$T/System/Library/CoreServices/$f" ] && cp -p "$T/System/Library/CoreServices/$f" "$PBC/$f"
+done
+ls -l "$PBC" >> "$LOG" 2>&1
 
 # ---- 5. boot -----------------------------------------------------------------------------------
 say "[4/5] OpenCore on the internal disk"
@@ -147,10 +161,11 @@ hdiutil detach "$E" >/dev/null 2>&1
 # ---- debug snapshot: the state the Mac is left in, written before the clean-up removes anything ----
 {
   echo; echo "=== SNAPSHOT $(date)"
-  echo "--- about to remove (install.sh): $W"; du -sh "$W" "$W"/* 2>&1
+  echo "--- about to remove (install.sh): $W"; ls -la "$W" 2>&1
   echo "--- diskutil list"; diskutil list
   echo "--- diskutil apfs list"; diskutil apfs list
   echo "--- boot.efi (CoreServices / usr/standalone)"; ls -l "$T/System/Library/CoreServices/boot.efi" "$T/usr/standalone/i386/boot.efi"
+  diskutil mount "$PBD" >/dev/null 2>&1
   echo "--- Preboot $PBM/$VUUID"; ls -lR "$PBM/$VUUID" 2>&1 | head -60
   echo "--- caches"; ls -l "$T/private/var/db/dyld/dyld_shared_cache_x86_64" "$T/System/Library/PrelinkedKernels" "$T/System/Library/Caches/com.apple.kext.caches" 2>&1
   echo "--- bless --getBoot"; bless --getBoot 2>&1
