@@ -11,9 +11,6 @@
 #   4. puts back the Core receipt, builds the kext and dyld caches, updates Preboot
 #   5. copies OpenCore to the internal EFI partition, sets the startup disk
 #   6. installs the first-boot script, cleans up
-#
-# STATUS: draft. Steps 3 and 4 are the ones used to install the author's Y13 (by hand, in separate
-# scripts); this file has not yet been run end to end on a blank disk.
 
 K=/Volumes/Y13MOJAVE
 I=$K/install
@@ -99,7 +96,28 @@ kextcache -i "$T" >> "$LOG" 2>&1; say "   kextcache: $?"
 update_dyld_shared_cache -root "$T" -force >> "$LOG" 2>&1; say "   dyld cache: $?"
 ls "$T/private/var/db/dyld/dyld_shared_cache_x86_64" >/dev/null 2>&1 \
   || say "   WARNING: no dyld shared cache yet; the first-boot script will build it (slower first boot)"
-diskutil apfs updatePreboot "$T" >> "$LOG" 2>&1; say "   Preboot: $?"
+# Apple's installer does two things our direct extraction does not (found on a real install):
+#  - boot.efi is only in usr/standalone/i386, it must also be in CoreServices
+#  - eraseDisk/eraseVolume APFS makes a container with no Preboot volume, and updatePreboot needs
+#    the Preboot volume plus a folder named after the system volume's UUID inside it
+cp -p "$T/usr/standalone/i386/boot.efi" "$T/System/Library/CoreServices/boot.efi" >> "$LOG" 2>&1 \
+  || die "no boot.efi in the extracted system"
+CONT=$(diskutil info "$T" | awk -F': *' '/Part of Whole/{print $2}')
+VUUID=$(diskutil info "$T" | awk -F': *' '/Volume UUID/{print $2}')
+[ -n "$CONT" ] && [ -n "$VUUID" ] || die "cannot find the APFS container or the volume UUID of $T"
+PBD=$(diskutil list "$CONT" | awk '/ Preboot /{print $NF}' | head -1)
+if [ -z "$PBD" ]; then
+  diskutil apfs addVolume "$CONT" APFS Preboot -role B >> "$LOG" 2>&1 || die "cannot create the Preboot volume"
+  PBD=$(diskutil list "$CONT" | awk '/ Preboot /{print $NF}' | head -1)
+fi
+[ -n "$PBD" ] || die "Preboot volume not found on $CONT"
+diskutil mount "$PBD" >> "$LOG" 2>&1
+PBM=$(diskutil info "$PBD" | awk -F': *' '/Mount Point/{print $2}')
+[ -d "$PBM" ] || die "Preboot volume did not mount"
+mkdir -p "$PBM/$VUUID" || die "cannot create $PBM/$VUUID"
+diskutil apfs updatePreboot "$T" >> "$LOG" 2>&1 || die "updatePreboot failed (see install.log); the Mac would not boot"
+say "   Preboot: ok ($PBD, $VUUID)"
+ls "$PBM/$VUUID/System/Library/CoreServices" >> "$LOG" 2>&1
 
 # ---- 5. boot -----------------------------------------------------------------------------------
 say "[4/5] OpenCore on the internal disk"
@@ -125,7 +143,27 @@ mkdir -p "$T/Library/Y13" && cp "$I/firstboot.sh" "$T/Library/Y13/firstboot.sh" 
 chmod 755 "$T/Library/Y13/firstboot.sh"; chown root:wheel "$T/Library/Y13/firstboot.sh" "$T/Library/LaunchDaemons/org.y13.firstboot.plist"
 chmod 644 "$T/Library/LaunchDaemons/org.y13.firstboot.plist"
 hdiutil detach "$E" >/dev/null 2>&1
+
+# ---- debug snapshot: the state the Mac is left in, written before the clean-up removes anything ----
+{
+  echo; echo "=== SNAPSHOT $(date)"
+  echo "--- about to remove (install.sh): $W"; du -sh "$W" "$W"/* 2>&1
+  echo "--- diskutil list"; diskutil list
+  echo "--- diskutil apfs list"; diskutil apfs list
+  echo "--- boot.efi (CoreServices / usr/standalone)"; ls -l "$T/System/Library/CoreServices/boot.efi" "$T/usr/standalone/i386/boot.efi"
+  echo "--- Preboot $PBM/$VUUID"; ls -lR "$PBM/$VUUID" 2>&1 | head -60
+  echo "--- caches"; ls -l "$T/private/var/db/dyld/dyld_shared_cache_x86_64" "$T/System/Library/PrelinkedKernels" "$T/System/Library/Caches/com.apple.kext.caches" 2>&1
+  echo "--- bless --getBoot"; bless --getBoot 2>&1
+  echo "--- nvram boot"; nvram -p 2>&1 | grep -iE "boot|efi" 
+  diskutil mount readOnly "$ESP" >/dev/null 2>&1
+  M2=$(diskutil info "$ESP" | awk -F': *' '/Mount Point/{print $2}')
+  echo "--- internal EFI $M2"; ls -lR "$M2/EFI" 2>&1 | head -60; ls -l "$M2/EFI/OC/config.plist"; plutil -lint "$M2/EFI/OC/config.plist"
+  diskutil unmount "$ESP" >/dev/null 2>&1
+  echo "--- first-boot will remove: '/macOS Install Data' /.y13 and the LaunchDaemon (its own log stays in /Library/Y13/firstboot.log)"
+} >> "$LOG" 2>&1
 rm -rf "$W"
+# keep a copy of this log on the Mac itself: the key's copy is not always at hand later
+cp "$LOG" "$T/Library/Y13/install.log" 2>/dev/null
 
 say ""
 say "Done. Remove the USB key and restart: the Mac setup assistant starts on its own."
